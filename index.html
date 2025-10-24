@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Coin (CREATOR) — Solana Ecosystem Elite</title>
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Fira Code for a high-tech/code feel and Inter for readability -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Fira+Code:wght@300..700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050109; /* Deep dark background */
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 1. ANIMATED STARFIELD BACKGROUND EFFECT (HERO ONLY) */
+        header {
+            position: relative;
+            z-index: 1; /* Ensure content is above the starfield */
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%; /* Wider area for movement */
+            height: 200%; /* Taller area for movement */
+            opacity: 0.1;
+            background-image: radial-gradient(#fff 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: starfield-scroll 60s linear infinite;
+            z-index: -1;
+        }
+        
+        @keyframes starfield-scroll {
+            from {
+                transform: translate(0, 0);
+            }
+            to {
+                transform: translate(-50%, -50%);
+            }
+        }
+        
+        /* 2. Custom Neon Glow Styles */
+        .text-neon-title {
+            font-family: 'Fira Code', monospace;
+            text-shadow: 0 0 5px #d946ef, 0 0 15px #a855f7, 0 0 30px #a855f7;
+            transition: text-shadow 0.5s;
+        }
+        .text-neon-subtitle {
+            text-shadow: 0 0 3px #4ade80, 0 0 10px #22c55e;
+        }
+        .shadow-neon-button {
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.7), 0 0 40px rgba(168, 85, 247, 0.5);
+        }
+        .roadmap-pulse {
+            animation: pulse-glow 2s infinite ease-in-out;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 5px #14b8a6, 0 0 10px #14b8a6; }
+            50% { box-shadow: 0 0 15px #14b8a6, 0 0 30px #14b8a6; }
+        }
+
+        /* 3. Tokenomics Pie Chart (Reused from previous step) */
+        .pie-chart-container {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            position: relative;
+            background-color: #1f2937;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+            margin: 0 auto;
+        }
+        .founder-slice { background: conic-gradient(#a855f7 0%, #a855f7 85%, transparent 85%); width: 100%; height: 100%; border-radius: 50%; position: absolute; }
+        .community-slice { background: conic-gradient(transparent 85%, #4ade80 85%, #4ade80 95%, transparent 95%); width: 100%; height: 100%; border-radius: 50%; position: absolute; }
+        .liquidity-slice { background: conic-gradient(transparent 95%, #06b6d4 95%, #06b6d4 100%); width: 100%; height: 100%; border-radius: 50%; position: absolute; }
+        .pie-center {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 120px; height: 120px; background-color: #050109; border-radius: 50%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            border: 3px solid #d946ef;
+        }
+        
+        /* 4. SCROLL-REVEAL ANIMATION STYLES */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s ease-out, transform 0.8s ease-out;
+        }
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="text-gray-100 min-h-screen">
+
+    <!-- Sticky Navigation Bar -->
+    <nav class="sticky top-0 z-40 bg-gray-900/95 backdrop-blur-sm shadow-xl shadow-fuchsia-900/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-fuchsia-400 text-neon-title tracking-widest font-mono">CREATOR // Coin</span>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#about" class="text-gray-300 hover:text-cyan-400 transition duration-300 py-1 px-2 rounded-md hover:bg-gray-800">Protocolo</a>
+                    <a href="#tokenomics" class="text-gray-300 hover:text-cyan-400 transition duration-300 py-1 px-2 rounded-md hover:bg-gray-800">Tokenomics</a>
+                    <a href="#roadmap" class="text-gray-300 hover:text-cyan-400 transition duration-300 py-1 px-2 rounded-md hover:bg-gray-800">Roadmap</a>
+                    <a href="#how-to-get" class="text-gray-300 hover:text-cyan-400 transition duration-300 py-1 px-2 rounded-md hover:bg-gray-800">Terminal</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative overflow-hidden pt-32 pb-48 bg-gradient-to-br from-[#0c0517] to-[#1a0c30] border-b border-fuchsia-900/50">
+        <div class="container mx-auto px-4 text-center z-10">
+            <h1 class="text-7xl md:text-9xl font-extrabold tracking-tight mb-4 text-neon-title uppercase">
+                $CREATOR
+            </h1>
+            <p class="text-xl md:text-3xl text-green-400 mb-10 font-medium text-neon-subtitle">
+                El futuro de la propiedad digital. Powered by Solana.
+            </p>
+            <!-- CTA enfocado en unir/conectar, no en trading inmediato -->
+            <a href="#how-to-get" class="inline-block py-3 px-10 text-xl font-bold rounded-xl transition duration-500
+                bg-fuchsia-600 hover:bg-fuchsia-500 text-black uppercase tracking-wider
+                shadow-xl shadow-fuchsia-500/50 hover:scale-[1.03] shadow-neon-button transform hover:shadow-cyan-400/50">
+                Conectar Billetera & Unirse
+            </a>
+            <!-- Se eliminó la Mint Address y el botón de copiar -->
+        </div>
+        <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-cyan-500/20 via-fuchsia-500/80 to-transparent"></div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-24">
+
+        <!-- Acerca de CREATOR Section (Scroll-Reveal) -->
+        <section id="about" class="mb-32 animate-on-scroll">
+            <h2 class="text-4xl font-bold text-center mb-16 text-fuchsia-400 text-neon-title uppercase">
+                [ PROYECTO // BASE ]
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <!-- Card 1 -->
+                <div class="bg-gray-800/40 p-8 rounded-2xl border-2 border-cyan-700/50 transition duration-500 hover:shadow-xl hover:shadow-cyan-500/20 hover:scale-[1.02] cursor-pointer">
+                    <span class="text-5xl block mb-4 text-cyan-400">🚀</span>
+                    <h3 class="text-xl font-semibold mb-2 text-green-400 font-mono">SOLANA OPTIMIZED</h3>
+                    <p class="text-gray-400 text-sm">Transacciones casi instantáneas con costos mínimos para uso diario en el ecosistema creativo.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-gray-800/40 p-8 rounded-2xl border-2 border-fuchsia-700/50 transition duration-500 hover:shadow-xl hover:shadow-fuchsia-500/20 hover:scale-[1.02] cursor-pointer">
+                    <span class="text-5xl block mb-4 text-fuchsia-400">💎</span>
+                    <h3 class="text-xl font-semibold mb-2 text-green-400 font-mono">NFT UTILITY</h3>
+                    <p class="text-gray-400 text-sm">Accede a niveles de membresía y funciones exclusivas mediante la posesión de CreatorPass NFTs.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-gray-800/40 p-8 rounded-2xl border-2 border-cyan-700/50 transition duration-500 hover:shadow-xl hover:shadow-cyan-500/20 hover:scale-[1.02] cursor-pointer">
+                    <span class="text-5xl block mb-4 text-cyan-400">🗳️</span>
+                    <h3 class="text-xl font-semibold mb-2 text-green-400 font-mono">DECENTRALIZED GOV</h3>
+                    <p class="text-gray-400 text-sm">Participa en la toma de decisiones clave del protocolo y el futuro del ecosistema CreatorHub.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tokenomics Section (Scroll-Reveal & Animated Counter) -->
+        <section id="tokenomics" class="mb-32 bg-gray-900/50 p-12 rounded-3xl border-2 border-fuchsia-700/30 animate-on-scroll">
+            <h2 class="text-4xl font-bold text-center mb-12 text-cyan-400 text-neon-title uppercase">
+                [ DISTRIBUCIÓN // $CREATOR ]
+            </h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Visual Chart -->
+                <div class="flex justify-center order-2 md:order-1">
+                    <div class="pie-chart-container">
+                        <div class="founder-slice"></div>
+                        <div class="community-slice"></div>
+                        <div class="liquidity-slice"></div>
+                        <div class="pie-center">
+                            <!-- Target for the Animated Counter -->
+                            <span id="total_supply_counter" class="text-2xl font-extrabold text-fuchsia-300">0</span>
+                            <span class="text-xs text-gray-400">SUMINISTRO TOTAL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Legend and Details -->
+                <div class="space-y-6 order-1 md:order-2">
+                    <h3 class="text-2xl font-bold text-green-400 mb-4 font-mono">ASIGNACIONES CLAVE</h3>
+
+                    <div class="flex items-center space-x-4 p-3 bg-gray-800/60 rounded-lg border-l-4 border-purple-500">
+                        <span class="text-3xl font-extrabold text-purple-400">85%</span>
+                        <div>
+                            <p class="font-semibold text-gray-300">Founder / Tesorería (Bloqueado por 2 años)</p>
+                            <p class="text-sm text-gray-500">Garantiza la sostenibilidad a largo plazo y el desarrollo del protocolo.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4 p-3 bg-gray-800/60 rounded-lg border-l-4 border-green-500">
+                        <span class="text-3xl font-extrabold text-green-400">10%</span>
+                        <div>
+                            <p class="font-semibold text-gray-300">Comunidad y Airdrops</p>
+                            <p class="text-sm text-gray-500">Incentivos directos para los miembros activos y nuevos creadores.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4 p-3 bg-gray-800/60 rounded-lg border-l-4 border-cyan-500">
+                        <span class="text-3xl font-extrabold text-cyan-400">5%</span>
+                        <div>
+                            <p class="font-semibold text-gray-300">Pool de Liquidez</p>
+                            <p class="text-sm text-gray-500">Suministro inicial para Raydium u otro DEX de Solana.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Animated Roadmap Section (Scroll-Reveal) -->
+        <section id="roadmap" class="mb-32 animate-on-scroll">
+            <h2 class="text-4xl font-bold text-center mb-16 text-fuchsia-400 text-neon-title uppercase">
+                [ ROADMAP // EJECUCIÓN ]
+            </h2>
+
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Timeline Line with Progress Indicator -->
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-gray-800"></div>
+                <!-- Progress Line (Simulating Phase 1 completion, about 30% of total height) -->
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-0.5 bg-gradient-to-b from-cyan-400 to-fuchsia-500" style="height: 30%;"></div>
+
+                <div class="space-y-16">
+
+                    <!-- Phase 1: Génesis (Active/Completed) -->
+                    <div class="flex justify-between items-center w-full">
+                        <div class="w-full md:w-5/12 text-right">
+                            <div class="bg-gray-800/80 p-5 rounded-xl border-2 border-cyan-500/70 shadow-lg shadow-cyan-500/30 transition duration-300 hover:scale-[1.02] hover:shadow-2xl">
+                                <h3 class="text-2xl font-semibold text-cyan-400 mb-2 font-mono">FASE 1: GÉNESIS (ACTIVA)</h3>
+                                <ul class="list-disc list-inside space-y-1 text-sm text-gray-400">
+                                    <li>Lanzamiento de **Estructura** del Token y Auditoría de Contrato.</li>
+                                    <li>Implementación de Liquidez **Inicial (Testnet)**.</li>
+                                    <li>Estructura de Comunicación y Whitepaper.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- Current Phase Indicator -->
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-5 h-5 rounded-full bg-cyan-400 ring-4 ring-gray-950 roadmap-pulse border-2 border-fuchsia-400"></div>
+                        <div class="w-full md:w-5/12"></div>
+                    </div>
+
+                    <!-- Phase 2: Expansión (Pending) -->
+                    <div class="flex justify-between flex-row-reverse items-center w-full">
+                        <div class="w-full md:w-5/12 text-left">
+                            <div class="bg-gray-800/60 p-5 rounded-xl border-2 border-gray-700 transition duration-300 hover:shadow-xl hover:shadow-fuchsia-500/20 hover:scale-[1.02] opacity-80">
+                                <h3 class="text-2xl font-semibold text-fuchsia-400 mb-2 font-mono">FASE 2: EXPANSIÓN</h3>
+                                <ul class="list-disc list-inside space-y-1 text-sm text-gray-500">
+                                    <li>Lanzamiento del CreatorPass NFT (Utility).</li>
+                                    <li>Primer Gran Airdrop Masivo.</li>
+                                    <li>Partnerships estratégicos clave.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-gray-600 ring-4 ring-gray-950"></div>
+                        <div class="w-full md:w-5/12"></div>
+                    </div>
+
+                    <!-- Phase 3: Ecosistema (Pending) -->
+                    <div class="flex justify-between items-center w-full">
+                        <div class="w-full md:w-5/12 text-right">
+                            <div class="bg-gray-800/60 p-5 rounded-xl border-2 border-gray-700 transition duration-300 hover:shadow-xl hover:shadow-cyan-500/20 hover:scale-[1.02] opacity-80">
+                                <h3 class="text-2xl font-semibold text-cyan-400 mb-2 font-mono">FASE 3: ECOSISTEMA</h3>
+                                <ul class="list-disc list-inside space-y-1 text-sm text-gray-500">
+                                    <li>Lanzamiento de CreatorHub (Plataforma Beta).</li>
+                                    <li>Integración con Mercados NFT.</li>
+                                    <li>Votación y Gobernanza.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-gray-600 ring-4 ring-gray-950"></div>
+                        <div class="w-full md:w-5/12"></div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Wallet Connect Section (Scroll-Reveal) -->
+        <section id="how-to-get" class="mb-24 text-center bg-gray-900/50 p-12 rounded-3xl border-2 border-cyan-700/30 shadow-2xl shadow-cyan-900/50 animate-on-scroll">
+            <h2 class="text-4xl font-bold mb-6 text-green-400 text-neon-title uppercase">
+                [ TERMINAL // ACCESO AL PROTOCOLO ]
+            </h2>
+            <p class="text-lg text-gray-400 mb-8 max-w-3xl mx-auto">
+                Conecta tu billetera para verificar elegibilidad para **futuros airdrops**, unirte a la comunidad privada y acceder a las funciones **previas al lanzamiento**.
+            </p>
+
+            <button id="connectWalletBtn" class="w-full max-w-sm py-4 px-6 text-xl font-bold rounded-xl transition duration-500
+                bg-cyan-600 hover:bg-cyan-500 text-black shadow-lg shadow-cyan-500/50 hover:shadow-fuchsia-400/50 uppercase transform hover:scale-[1.05]">
+                🔌 INICIAR CONEXIÓN
+            </button>
+            <p id="walletAddress" class="mt-6 text-md font-mono text-gray-500 select-all">&gt; Estado: Esperando Comando de Conexión</p>
+        </section>
+
+        <!-- Footer and Socials (MODIFICADA) -->
+        <section id="community" class="text-center mb-12 animate-on-scroll">
+            <h2 class="text-3xl font-bold mb-4 text-fuchsia-400">Comunidad: Canal de Activación</h2>
+            <div class="socials">
+                <a href="https://x.com/CoinWeb368502" target="_blank"
+                   class="text-xl text-cyan-400 hover:text-fuchsia-400 transition duration-300 font-mono">[ X / Twitter ]</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-8 border-t border-gray-800 text-gray-500 text-sm bg-gray-900/50">
+        <p>Creator Coin Protocol © 2025 • Verificado y Desplegado en Solana.</p>
+        <p class="mt-1"><a href="WHITEPAPER_LINK" target="_blank" class="text-fuchsia-400 hover:text-cyan-400 transition duration-200">Documento Técnico (Whitepaper V1.1)</a></p>
+    </footer>
+
+    <!-- Phantom Not Detected Modal (System Alert Style) -->
+    <div id="phantomModal" class="fixed inset-0 bg-black bg-opacity-90 hidden items-center justify-center p-4 z-50 transition duration-300">
+        <div class="bg-[#1a072c] p-8 rounded-2xl border-4 border-red-500 max-w-md w-full text-center shadow-2xl shadow-red-500/80">
+            <p class="text-3xl mb-4 font-mono text-red-400 animate-pulse">>>> ALERTA DE SISTEMA</p>
+            <p class="text-gray-300 mb-6 text-lg">
+                <span class="text-red-300 font-bold">Error 404:</span> Billetera Phantom no detectada en el terminal.
+                Verifica la instalación de la extensión del navegador.
+            </p>
+            <a href="https://phantom.app" target="_blank" class="inline-block py-3 px-6 bg-red-600 rounded-lg text-white font-semibold hover:bg-red-500 transition duration-200 shadow-lg shadow-red-500/40">
+                Instalar Phantom.app
+            </a>
+            <button onclick="closeModal()" class="mt-4 block w-full text-sm text-gray-400 hover:text-white">Descartar Mensaje</button>
+        </div>
+    </div>
+
+    <script>
+        // Funciones para el Modal (reutilizadas)
+        function openModal() {
+            document.getElementById('phantomModal').classList.remove('hidden');
+            document.getElementById('phantomModal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('phantomModal').classList.remove('flex');
+            document.getElementById('phantomModal').classList.add('hidden');
+        }
+
+        // JS para la conexión de la billetera (reutilizada)
+        document.addEventListener("DOMContentLoaded", function(){
+            const connectBtn = document.getElementById("connectWalletBtn");
+            const walletAddressEl = document.getElementById("walletAddress");
+
+            connectBtn.addEventListener("click", async ()=>{
+                // Chequea si Phantom está instalado
+                if(window.solana && window.solana.isPhantom){
+                    try{
+                        walletAddressEl.textContent = "> Estado: Ejecutando handshake...";
+                        // Solicita la conexión
+                        const resp = await window.solana.connect();
+                        
+                        // Actualiza el texto con la dirección pública (Formato profesional truncado)
+                        const address = resp.publicKey.toString();
+                        walletAddressEl.textContent = `> Conexión Establecida. ID: ${address.substring(0, 8)}...${address.substring(address.length - 8)} (SOL)`;
+                        
+                        // Actualiza el botón para mostrar éxito
+                        connectBtn.textContent = "¡Comunidad Accedida! ✓";
+                        connectBtn.disabled = true;
+                        connectBtn.classList.remove('bg-cyan-600', 'hover:bg-cyan-500');
+                        connectBtn.classList.add('bg-green-600', 'shadow-green-500/50');
+
+                    } catch(e){
+                        // Manejo de errores de rechazo de conexión
+                        walletAddressEl.textContent = "> Estado: Operación Rechazada por el usuario";
+                        console.error("Error de conexión:", e);
+                    }
+                } else {
+                    // Si no está instalado, muestra el modal de error de sistema
+                    openModal();
+                    walletAddressEl.textContent = "> Estado: Error, Billetera NO ENCONTRADA";
+                }
+            });
+            
+            // Smooth Scroll para los enlaces de navegación (reutilizada)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Intersection Observer para Scroll-Reveal y Contador
+            const sections = document.querySelectorAll('.animate-on-scroll');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); // Dejar de observar una vez que es visible
+                        
+                        // Si la sección Tokenomics es visible, iniciamos el contador
+                        if (entry.target.id === 'tokenomics') {
+                            animateCounter(document.getElementById('total_supply_counter'), 1000000000);
+                        }
+                    }
+                });
+            }, {
+                threshold: 0.1 // Iniciar animación cuando 10% de la sección es visible
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // Función de animación del contador (Cuenta regresiva/progresiva)
+            let counterIsRunning = false;
+            function animateCounter(element, targetValue) {
+                if (counterIsRunning) return; 
+                counterIsRunning = true;
+
+                const start = 0;
+                const duration = 2000; // 2 segundos
+                let startTime = null;
+
+                const step = (timestamp) => {
+                    if (!startTime) startTime = timestamp;
+                    const progress = timestamp - startTime;
+                    const current = Math.min(progress / duration, 1) * targetValue;
+
+                    // Formato de número con separadores de miles (1,000,000,000)
+                    element.textContent = Math.floor(current).toLocaleString('en-US');
+
+                    if (progress < duration) {
+                        window.requestAnimationFrame(step);
+                    } else {
+                        element.textContent = targetValue.toLocaleString('en-US'); // Asegurar el valor final exacto
+                        counterIsRunning = false;
+                    }
+                };
+
+                window.requestAnimationFrame(step);
+            }
+        });
+    </script>
+</body>
+</html>
